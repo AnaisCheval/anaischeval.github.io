@@ -27,6 +27,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      # The job runs in a container as another user: git refuses the checkout without this.
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       # Optimized images are only made again when a source image changes.
       - uses: actions/cache@v6
         with:

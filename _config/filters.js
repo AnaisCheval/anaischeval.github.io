@@ -13,7 +13,8 @@ const KIND_LETTER = { journal: "J", conference: "C", workshop: "W", thesis: "T",
 // Sitemap <lastmod>: the day of the last commit that touched the page's sources, never its `date`
 // (the publication date of a paper, which can be in the future). A project page counts its whole folder
 // (figures, PDFs); `sitemap_sources` in front matter adds the data files a page is built from.
-// Uncommitted pages, or no git history, get today. CI checks out the full history (fetch-depth: 0).
+// Uncommitted pages get today. CI checks out the full history (fetch-depth: 0), and fails if git does
+// (it once refused the checkout of the container job), rather than publish wrong dates.
 function lastModified(inputPath, extra) {
   const file = path.normalize(inputPath);
   const inFolder = path.basename(file).startsWith("index.") && path.dirname(file) !== "content";
@@ -21,7 +22,9 @@ function lastModified(inputPath, extra) {
   try {
     const day = execFileSync("git", ["log", "-1", "--format=%cs", "--", ...paths], { encoding: "utf8" }).trim();
     if (day) return day;
-  } catch {}
+  } catch (error) {
+    if (process.env.GITHUB_ACTIONS) throw new Error(`lastModified: git log failed for ${paths.join(" ")}`, { cause: error });
+  }
   return new Date().toISOString().slice(0, 10);
 }
 
