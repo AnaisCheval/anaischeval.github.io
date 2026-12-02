@@ -1,5 +1,5 @@
 ---
-title: "Safety-Aware Strip Imaging with Constraint Tokens and Learned Probabilistic Shields"
+title: "Shielded Transformer-Based Reinforcement Learning for Safe Strip Imaging Task Scheduling under Resource Constraints"
 venue: "AIAA SciTech 2027 (accepted)"
 authors:
     - name: "Anaïs Cheval"
@@ -10,8 +10,8 @@ affiliations:
     - name: "AVS Lab, Ann and H.J. Smead Department of Aerospace Engineering Sciences, University of Colorado Boulder"
       url: "https://hanspeterschaub.info/AVSlab.html"
 date: 2027-01-11
-description: "The strip imaging policy also manages its battery and reaction wheels, with one transformer token per resource. A probabilistic shield learned from rollouts then keeps every mission alive while changing only 4.5% of the decisions, three times fewer than a heuristic."
-cover: cover.png
+description: "One transformer policy schedules the strips and manages the battery and the reaction wheels, with one token per resource. A shield learned from coverage-seeking rollouts then keeps every mission alive while changing only 2.7% of its decisions, against 19.5% for a heuristic shield."
+cover: cover.jpg
 links:
     - name: Preprint
       icon: bi-file-earmark-pdf
@@ -23,89 +23,100 @@ note: "Accepted at the AIAA SciTech Forum, Orlando, FL, January 2027. A journal 
 ---
 
 <h2>Summary</h2>
+<figure><img src="cover.jpg" alt="Three Basilisk snapshots of a satellite imaging consecutive strips over the Earth, with its battery and reaction wheel levels"><figcaption>A satellite imaging three consecutive strips in Basilisk, under battery (B) and reaction wheel (RW) constraints. In the last snapshot the battery is below the charge needed to cross the next eclipse and a wheel approaches its maximum speed: a recovery task is due.</figcaption></figure>
 <p>
-  A satellite that only images eventually fails: imaging and slewing drain the battery and load the reaction wheels, eclipses interrupt charging, and external torques build up wheel momentum.
-  The scheduler must interleave imaging with <strong>charging</strong> (pointing the solar panels at the Sun) and <strong>desaturation</strong> (dumping the wheel momentum), which earn nothing but keep the mission alive.
+  A satellite that only images eventually fails: imaging and slewing drain the battery, eclipses interrupt charging, and external torques build up the momentum of the reaction wheels.
+  The scheduler must interleave imaging with <strong>charging</strong> (pointing the solar panels at the Sun) and <strong>desaturation</strong> (firing the thrusters to dump the wheel momentum), which earn nothing but keep the mission alive.
 </p>
 <p>
-  We extend the transformer-based HOP-PPO of the <a href="/strip-imaging/">strip imaging work</a> with one token per resource, so that strip selection and recovery are decided jointly.
-  With the battery and the wheels, the policy survives 98% of the missions and earns <span class="hl-violet">10.5% more</span> than heuristic resource management.
-  Because a neural policy comes with no guarantee, we then synthesize a <strong>probabilistic shield</strong>, learned from rollouts instead of reset sampling, which brings survival to <span class="hl-teal">100%</span> while changing only <span class="hl-teal">4.5% of the decisions</span>, against 14.6% for the heuristic.
+  We extend the transformer-based HOP-PPO of the <a href="/strip-imaging/">strip imaging work</a> with one token per resource, so that a single policy selects the strips and the recovery tasks jointly.
+  Over 200 missions of 50 orbits in Basilisk, it survives 98% of them and earns the highest reward: its MLP counterpart and a standard heuristic earn <span class="hl-violet">28% and 23% less</span>.
+  Because a neural policy comes with no guarantee, we add a <strong>learned shield</strong> at deployment, whose safety dynamics are learned from the rollouts of a coverage-seeking policy.
+  It brings survival to <span class="hl-teal">100%</span> while keeping <span class="hl-teal">99.3% of the reward</span> and changing only <span class="hl-teal">2.7% of the decisions</span>, against 94.4% and 19.5% for a heuristic shield.
 </p>
 
 <h2>Resources as tokens</h2>
 <div class="cols center" style="--cols: 7fr 4fr">
-  <figure><img src="architecture_with_constraints.png" alt="HOP-PPO architecture extended with one token per resource constraint"><figcaption>HOP-PPO extended with one token per resource constraint, told apart from the strip tokens by a learned type embedding.</figcaption></figure>
+  <figure><img src="architecture_with_constraints.png" alt="Transformer-based RL architecture with one token per strip and per resource, a discrete actor, a continuous actor and a critic"><figcaption>The architecture, with one token per strip and per resource.</figcaption></figure>
   <div>
     <p class="small">
-      Each resource has its own observation: for the battery, the stored energy, the angle between the solar panels and the Sun, and the times to the next eclipse entry and exit; for the reaction wheels, the speed of each wheel.
-      It is embedded into one more token of the transformer, with a type embedding that distinguishes it from the strips.
+      Each resource has its own observation: for the battery, the state of charge, the angle between the Sun and the camera, and the times to the next eclipse entry and exit; for the reaction wheels, the speed of each wheel.
+      It is projected into one more token of the transformer, with a learned type embedding that tells it apart from the strips.
     </p>
     <p class="small">
-      Through self-attention, every strip token sees the state of the resources, and every resource token sees the strips competing for time and energy.
-      A scoring head per resource scores its recovery action, and one softmax chooses between the strips and the recovery actions.
-      Adding a constraint only adds an embedding, a type vector and a scoring head.
+      Through self-attention, every strip is conditioned on the resources, and every resource on the strips competing for time and energy.
+      The discrete actor scores each token: imaging as a whole competes with the recovery actions, and if imaging wins, the strip is picked among the strip scores; the continuous actor then sets the transition time of that strip.
+      Adding a resource only adds a projection, a type embedding and a scoring head.
     </p>
   </div>
 </div>
 
-<h3>Battery</h3>
-<div class="cols">
-  <figure><img src="k1_reward.png" alt="Mean cumulative reward over 50 orbits with the battery constraint"><figcaption>Mean cumulative reward over 100 missions of 50 orbits.</figcaption></figure>
-  <figure><img src="k1_timeline.png" alt="Share of mission time spent imaging, charging and dead, with survival rates"><figcaption>Share of the mission time spent imaging, charging, or dead, with the survival rate and the number of charging actions.</figcaption></figure>
-</div>
+<h3>Results without shield</h3>
+<figure><img src="unshielded_benchmark.png" alt="Table of parameters, cumulative reward, missions survived and share of mission time per activity for five policies"><figcaption>The policies over the same 200 missions of 50 orbits (about 3.3 days each) with the battery and the reaction wheels. B: battery rule, W: wheel rule, I: imaging by the greedy heuristic.</figcaption></figure>
 <p>
-  The policy trained without constraint dies in every mission.
-  The constrained HOP-PPO survives <strong>98%</strong> of them and earns <strong>6.1% more</strong> than the heuristic wrapped around the unconstrained policy: it images 91% of the time against 84%, and charges 409 times against 737, mostly outside eclipses, where charging is wasted.
-  The same policy with an MLP encoder survives 94% of the missions, and the transformer earns <strong>49% more</strong> than it.
+  The policy trained without resources fails every mission, after 2.0 orbits on average: by wheel saturation in 68% of them and by battery depletion in 32%, so neither constraint can be ignored.
+  The resource-aware HOP-PPO earns the highest reward, <strong>1104 &plusmn; 306</strong>, and survives <strong>98%</strong> of the missions.
+  The same policy with an MLP encoder fails 6% of them and earns 28% less, despite 1.3 times more parameters.
 </p>
-<figure><img src="k1_seed2.png" alt="Battery level over 15 orbits of one mission for each policy"><figcaption>Battery level over the first 15 orbits of one mission. The constrained policy charges once, against 149 charging steps for the heuristic, yet follows the same battery cycle and earns more: it picks longer, more valuable strips and slews less, so the battery recovers during sunlit imaging.</figcaption></figure>
-
-<h3>Battery and reaction wheels</h3>
-<div class="cols">
-  <figure><img src="k2_reward.png" alt="Mean cumulative reward over 50 orbits with battery and reaction wheel constraints"><figcaption>Mean cumulative reward with the battery and the reaction wheels.</figcaption></figure>
-  <figure><img src="k2_timeline.png" alt="Share of mission time imaging, charging, desaturating and dead"><figcaption>Share of the mission time per activity. The policy trained for the battery alone saturates its wheels within a median of two orbits.</figcaption></figure>
-</div>
 <p>
-  With two constraints, the policy again survives <strong>98%</strong> of the missions and its gain over the heuristic grows to <strong>10.5%</strong>: the coupling between strips and recovery actions becomes harder for one rule per resource.
-  It desaturates more often than the heuristic (443 against 323 actions), which keeps the wheels slow and lowers the power they draw while imaging, so it charges half as often (453 against 850) and images 81% of the time against 76%.
+  The handcrafted resource rules standard in the literature survive every mission, but earn <strong>8.6% less</strong> on top of the strip selection of HOP-PPO and <strong>23% less</strong> on top of a greedy heuristic.
+  They spend 25% of the mission time on recovery, and a quarter of their charging falls in eclipse, where the panels produce nothing.
+  The resource-aware policy spends 19% and images <strong>81%</strong> of the time instead of 75%.
+  Deciding the strips and the recovery jointly brings out new behaviors: it desaturates preferably in sunlight (24% of its desaturation time in eclipse, against 36%), starts desaturating at a lower wheel speed (36% of the limit, against 50%), which lowers the power the wheels draw, and favors strips whose consumption is balanced by passive charging.
 </p>
+<figure><img src="unshielded_showcase.png" alt="Battery state of charge, largest wheel speed and activity over 20 orbits of one mission for three policies, without and with the disturbance torque"><figcaption>Battery, largest wheel speed and activity over 20 orbits of one mission, without and with the disturbance torque. The resource-aware HOP-PPO charges once (ring), against 150 and 162 charging actions for the resource rules; the policy without resource management fails within five orbits.</figcaption></figure>
 
-<h2>A less conservative probabilistic shield</h2>
+<h2>A learned shield</h2>
 <p>
   A shield filters the actions of the policy at execution time.
-  It works on a small <strong>safe MDP</strong> that abstracts the variables driving a constraint, here the battery level, the eclipse flag and the time to the next eclipse entry or exit.
-  For each abstract state and decision (image, or recover), the safety Q-value is the probability of eventually depleting the battery if that decision is taken and the safest decisions follow.
-  The proposed action passes if this probability is within a tolerance (0.1% for the learned shield below), and is otherwise replaced by the safest one.
+  It works on a <strong>safe MDP</strong> that abstracts the variables driving the constraints: the state of charge, the eclipse flag, the time to the next eclipse entry or exit, and the largest wheel speed, so that a given battery level is treated differently before and after an eclipse.
+  Its actions are image, charge and desaturate, and failure starts at margins of 5% of charge and 90% of the maximum wheel speed.
+</p>
+
+<h3>Coverage-seeking sampling</h3>
+<p>
+  The transition probabilities of the safe MDP are learned from simulation.
+  Instead of resetting the simulator into each abstract state, which can create states that are physically inconsistent or unreachable in flight, the samples are collected along rollouts.
+  A random policy, however, rarely reaches low battery before an eclipse or high wheel speeds.
+  The sampling policy is therefore trained by model-based RL to visit the state-action pairs that still lack samples, across 100 parallel workers that share their counts.
 </p>
 <figure>
   <div class="grid" style="--cols: 3">
-    <img src="shield_q_noeclipse.png" alt="Safety Q-function of the non-eclipse-aware tabular shield">
-    <img src="shield_q_table.png" alt="Safety Q-function of the eclipse-aware tabular shield">
-    <img src="shield_q_learned.png" alt="Safety Q-function of the eclipse-aware shield learned from rollouts">
+    <img src="sampling_coverage.png" alt="Share of state-action pairs with at least 100 samples: 99.8% for the coverage-seeking policy, 49.0% for the random one">
+    <img src="sampling_never_visited.png" alt="Share of state-action pairs never visited by each policy as the samples accumulate">
+    <img src="sampling_distribution.png" alt="Distribution of the number of samples per state-action pair for each policy">
   </div>
-  <img src="shield_q_legend.png" alt="Legend: failure probability bands, blocked regions and heuristic threshold">
-  <figcaption>Probability of failure after imaging, over the battery level and the illumination phase (sunlit on the left, eclipse on the right). From left to right: the shield of prior work, which ignores eclipses; an eclipse-aware tabular shield; and the eclipse-aware shield learned from rollouts. The purple line is the battery level below which the heuristic charges.</figcaption>
+  <img src="sampling_key.png" alt="Legend: coverage-seeking sampling policy and random policy">
+  <figcaption>Coverage of the state-action pairs outside the failure margins, with 20 million samples per policy. The coverage-seeking policy brings 99.8% of the pairs to at least 100 samples, against 49.0% for the random policy, and visits every pair within 1.6 million samples, whereas the random policy never visits 8.6% of them.</figcaption>
 </figure>
-<ul class="small">
-  <li><strong>Ignoring the eclipses</strong> (prior work, transposed to strips) makes the abstraction non-Markovian: whether charging works depends on the eclipse, which lasts over several decisions. The shield blocks imaging below one battery level everywhere, too little just before an eclipse and too much after one.</li>
-  <li><strong>Eclipse-aware, by reset sampling</strong>: the transitions are sampled by resetting the simulator into each abstract state, with the hidden variables, such as the attitude, drawn at random. These states are out of distribution: in flight, each strip ends with the camera pointed near the next one. The shield is extremely conservative.</li>
-  <li><strong>Eclipse-aware, learned from rollouts</strong>: the transitions are collected along trajectories, so the hidden variables keep their natural distribution, and the safety Q-function is learned by Q-learning.</li>
-</ul>
-<figure><video src="shield_sampling.mp4" poster="shield_sampling.poster.jpg" width="1280" height="694" data-autoplay controls loop muted playsinline preload="none"></video><figcaption>Samples per abstract state as the rollouts accumulate. A random policy rarely reaches low battery near an eclipse, where the shield matters most; a coverage-seeking policy, which maximizes the entropy of its visits, fills them: after 156,000 transitions, 90% of the abstract states hold at least 100 samples, against 43% with the random policy.</figcaption></figure>
+
+<h3>The shield</h3>
+<div class="cols center" style="--cols: 7fr 4fr">
+  <figure><img src="safety_q_image.png" alt="Probability of failure after imaging, over the state of charge and the time to the next eclipse entry or exit, for seven intervals of wheel speed"><figcaption>Probability of failure after imaging, for each interval of the largest wheel speed. The black line bounds the states where the shield blocks imaging.</figcaption></figure>
+  <div>
+    <p class="small">
+      A small network, trained by temporal-difference learning on the 20 million samples, outputs for each action the probability of eventually failing if that action is taken and the safest actions follow.
+      The action proposed by the policy passes if this probability is below 1%, and is otherwise replaced by the safest action.
+    </p>
+    <p class="small">
+      The charge required for imaging rises as the eclipse approaches, falls toward its end, and rises with the wheel speed: imaging is blocked above 60% of the maximum wheel speed.
+    </p>
+  </div>
+</div>
 
 <h3>Shield results</h3>
 <div class="cols">
-  <figure><img src="shield_survival.png" alt="Missions survived under each shield, for the unconstrained and the constrained policies"><figcaption>Missions survived under each shield, on top of the unconstrained and the constrained HOP-PPO.</figcaption></figure>
-  <figure><img src="shield_cost.png" alt="Reward kept versus share of decisions changed by each shield"><figcaption>Cost of safety on the constrained policy: reward kept against the share of its decisions changed by the shield.</figcaption></figure>
+  <figure><img src="shield_pareto.png" alt="Missions survived against mean cumulative reward for every policy, with the Pareto front"><figcaption>Missions survived and mean cumulative reward, with the policies without shield.</figcaption></figure>
+  <figure><img src="shield_cost.png" alt="Reward kept against the share of decisions changed, for the learned and the heuristic shields"><figcaption>Cost of each shield on the resource-aware HOP-PPO.</figcaption></figure>
 </div>
 <p>
-  Every eclipse-aware shield, and the heuristic, keeps <strong>100%</strong> of the missions alive; the shield that ignores eclipses loses 12% of them.
-  They differ in how much they interfere: on the constrained policy, the learned shield changes only <strong>4.5%</strong> of the decisions and keeps <strong>98.3%</strong> of the reward, against 14.6% and 95.2% for the heuristic, and 16.9% and 93.3% for the eclipse-aware tabular shield.
-  It intervenes about three times less often, and only where depletion is likely.
+  Both shields keep <strong>100%</strong> of the missions alive, on top of the resource-aware HOP-PPO and even on top of the policy without resource management, where the shield alone manages the resources.
+  With the learned shield, the resource-aware HOP-PPO earns the highest reward of all the policies that survive every mission.
+  It keeps <strong>99.3%</strong> of the reward and changes <strong>2.7%</strong> of the decisions, against 94.4% and 19.5% for the heuristic shield, which overrides one decision in five and imposes its own rules.
+  The learned shield only corrects the few unsafe decisions, and it is built systematically for any number of resources, without thresholds to tune.
 </p>
 
 <h2>Publication</h2>
 <ul class="small">
-  <li>A. Cheval and H. Schaub, &ldquo;Safety-Aware Reinforcement Learning for Strip Imaging Task Scheduling Using Conditional Transformers and Shielding,&rdquo; <em>AIAA SciTech Forum</em>, Orlando, FL, January 2027 (accepted). <a href="/safe-strip-imaging/Cheval_2027_SciTech_preprint.pdf">Preprint</a></li>
+  <li>A. Cheval and H. Schaub, &ldquo;Shielded Transformer-Based Reinforcement Learning for Safe Strip Imaging Task Scheduling under Resource Constraints,&rdquo; <em>AIAA SciTech Forum</em>, Orlando, FL, January 2027 (accepted). <a href="/safe-strip-imaging/Cheval_2027_SciTech_preprint.pdf">Preprint</a></li>
 </ul>

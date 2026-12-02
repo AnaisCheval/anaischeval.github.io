@@ -1,6 +1,6 @@
 # Homepage news, newest first (at most 3). `text` may contain HTML links; quote it if it contains ": ".
 - date: January 2027
-  text: Our paper on <a href="/safe-strip-imaging/">safe strip imaging with conditional transformers and shielding</a> was accepted at AIAA SciTech 2027 in Orlando.
+  text: Our paper on <a href="/safe-strip-imaging/">shielded transformer-based RL for safe strip imaging under resource constraints</a> was accepted at AIAA SciTech 2027 in Orlando.
 - date: November 2026
   text: On November 2, I present my comprehensive exam on autonomous and safe continuous Earth observation with transformer-based RL.
 - date: January 2026
