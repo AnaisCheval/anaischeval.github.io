@@ -134,6 +134,8 @@ tests/                 serve.js (GitHub-Pages-like static server), pages.js, sit
 - `base.liquid` links `style.css` and `site.js` through the `versioned` filter (`?v=` + a hash of the file):
   GitHub Pages lets browsers cache them, and Safari paired new HTML with an old stylesheet (2026-10-23).
   Use it for any new stylesheet or script linked from a page.
+- Visit counts: GoatCounter (`base.liquid`, dashboard anaischeval.goatcounter.com, 2026-12-02); it skips
+  localhost, and the browser tests stub its script.
 - `public/google<id>.html` is the Google Search Console ownership check (2026-12-02): keep it, byte for byte;
   the tests skip it.
 - Do not hand-edit `_site/`. Do not commit `_dev/`, `renders/`, `media-originals/`, `context/`,

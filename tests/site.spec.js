@@ -103,6 +103,12 @@ test.describe("static checks", () => {
 });
 
 test.describe("in the browser", () => {
+  // The GoatCounter script is not loaded in tests: it does not count localhost anyway, and a blocked
+  // network would turn it into a console error.
+  test.beforeEach(({ page }) =>
+    page.route("https://gc.zgo.at/**", (route) => route.fulfill({ contentType: "text/javascript", body: "" })),
+  );
+
   for (const { url } of pages) {
     test(`${url}: no console errors, no sideways scroll on a small phone, no serious a11y issues`, async ({ page }) => {
       const errors = [];
