@@ -1,4 +1,6 @@
 import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import Image from "@11ty/eleventy-img";
 import site from "../_data/site.json" with { type: "json" };
@@ -7,6 +9,21 @@ import site from "../_data/site.json" with { type: "json" };
 const ICON_ALIASES = { xbox: "journal-text", scholar: "mortarboard", website: "globe2", external: "box-arrow-up-right" };
 const KIND_ORDER = ["journal", "conference", "workshop", "thesis", "preprint", "other"];
 const KIND_LETTER = { journal: "J", conference: "C", workshop: "W", thesis: "T", preprint: "P", other: "O" };
+
+// Sitemap <lastmod>: the day of the last commit that touched the page's sources, never its `date`
+// (the publication date of a paper, which can be in the future). A project page counts its whole folder
+// (figures, PDFs); `sitemap_sources` in front matter adds the data files a page is built from.
+// Uncommitted pages, or no git history, get today. CI checks out the full history (fetch-depth: 0).
+function lastModified(inputPath, extra) {
+  const file = path.normalize(inputPath);
+  const inFolder = path.basename(file).startsWith("index.") && path.dirname(file) !== "content";
+  const paths = [inFolder ? path.dirname(file) : file, ...(extra || [])];
+  try {
+    const day = execFileSync("git", ["log", "-1", "--format=%cs", "--", ...paths], { encoding: "utf8" }).trim();
+    if (day) return day;
+  } catch {}
+  return new Date().toISOString().slice(0, 10);
+}
 
 const icons = new Map();
 function icon(name) {
@@ -104,5 +121,6 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("projectLink", (url, slug) => (/^([a-z]+:|\/)/i.test(url) ? url : `/${slug}/${url}`));
   // /old/page -> /old/page.html (GitHub Pages serves it without .html), /old/dir/ -> /old/dir/index.html
   eleventyConfig.addFilter("redirectPath", (from) => (from.endsWith("/") ? `${from}index.html` : `${from}.html`));
+  eleventyConfig.addFilter("lastModified", lastModified);
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));
 }

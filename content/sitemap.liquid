@@ -10,7 +10,7 @@ eleventyExcludeFromCollections: true
 {%- if last == "/" and item.data.draft != true %}
   <url>
     <loc>{{ item.url | absoluteUrl }}</loc>
-    <lastmod>{{ item.date | isoDate }}</lastmod>
+    <lastmod>{{ item.inputPath | lastModified: item.data.sitemap_sources }}</lastmod>
   </url>
 {%- endif %}
 {%- endfor %}
