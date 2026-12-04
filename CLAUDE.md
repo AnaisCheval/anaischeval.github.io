@@ -132,10 +132,12 @@ tests/                 serve.js (GitHub-Pages-like static server), pages.js, sit
   frame is cropped to the figure (she asked to cut the white at the side), so callout 5, which sits
   right of the figure in the slide, is placed on the map. The list under it repeats the callouts,
   which are too small to read on a phone.
-- `strip-imaging/strip_scenario.mp4` (header and card cover) is the 3-strip clip of the safety page
+- `strip-imaging/strip_scenario.mp4` (header of the page) is the 3-strip clip of the safety page
   (`safe-strip-imaging/strip_resources.mp4`, from her SciTech 2027 slides) with the battery/wheel gauge
   box removed frame by frame (2026-12-04); the pixels behind it come from her earlier render of the same
   recording. In these clips green means the imaging requirements are met, red that they are not.
+  The homepage card of that project (`cover.mp4`) is her earlier clip of one strip being imaged, so
+  that it differs from the card of the safety project below it (2026-12-04).
 - Videos: H.264, level ≤ 4.0, yuv420p, ≤ 30 fps, `+faststart` (`scripts/media.sh`). Give each `<video>`
   `width`/`height` and a poster: every `X.mp4` has `X.poster.jpg` (`scripts/media.sh poster X.mp4`; a
   test checks it). Use `data-autoplay … preload="none"` for clips; `site.js` plays them while visible.
