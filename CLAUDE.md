@@ -145,6 +145,13 @@ tests/                 serve.js (GitHub-Pages-like static server), pages.js, sit
   counter is painted out with the pixels of her earlier render, which has none, so the window never
   cuts through it. Earlier that day the card was the whole clip in a 4:3 frame of starfield (she found
   a plain black band weird); she then asked for a zoom here too.
+- The thesis card (`msc-thesis/cover.mp4`, 2026-12-04) is a rendered rotation of Eros on black with
+  stars: she asked to drop the white background of `eros_density.png` on the card and make it rotate.
+  It is the NEAR shape model with 7,790 facets (`eros007790.tab` from Basilisk's support data; seen
+  along the spin axis its outline matches her figure, whose "z" axis is that model's y), spinning about
+  its spin axis and seen 30° off the pole, with the jet colors read from her Figure 1 at the same
+  (x, y); the side walls, which her figure does not show, take the color above them. The figure on the
+  thesis page stays as it is (axes and colorbar).
 - Videos: H.264, level ≤ 4.0, yuv420p, ≤ 30 fps, `+faststart` (`scripts/media.sh`). Give each `<video>`
   `width`/`height` and a poster: every `X.mp4` has `X.poster.jpg` (`scripts/media.sh poster X.mp4`; a
   test checks it). Use `data-autoplay … preload="none"` for clips; `site.js` plays them while visible.
