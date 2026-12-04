@@ -127,7 +127,6 @@ function toPublication(entry) {
     venue: latexToText(f.venue || f.journal || f.booktitle || thesisVenue || f.howpublished || f.publisher || ""),
     award: f.award && latexToText(f.award),
     abstract: f.abstract && latexToText(f.abstract),
-    image: f.image,
     hidden: f.hidden === "true",
     links: LINKS.filter(([field]) => links[field]).map(([field, label]) => ({ field, label: linkLabel(field, label, links[field]), url: links[field] })),
     fields: Object.fromEntries(Object.entries(f).map(([k, v]) => [k, latexToText(v)])),

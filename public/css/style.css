@@ -407,19 +407,9 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
 .pub-year h2 { display: flex; align-items: center; gap: 0.75rem; font-size: 0.95rem; font-weight: 650; margin: 1.75rem 0 0.1rem; }
 .pub-year h2::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
 .pubs { list-style: none; padding: 0; }
-.pub { display: grid; gap: 1.5rem; padding: 1.15rem 0; border-bottom: 1px solid var(--rule); }
+.pub { padding: 1.15rem 0; border-bottom: 1px solid var(--rule); }
 .pub:last-child { border-bottom: 0; }
 .pubs li + li { margin: 0; }
-.pub-thumb { display: none; }
-@media (min-width: 640px) {
-  .pub:has(.pub-thumb) { grid-template-columns: 180px 1fr; }
-  .pub-thumb { display: block; }
-  /* 4:3 illustration with the offset shadow of the project cards (a square one loses its top and bottom). */
-  .pub-thumb img { width: 180px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; border: 1px solid var(--rule); box-shadow: 3px 3px 0 var(--shadow); }
-  /* Entry without an image: a neutral frame with the orbit mark, so every entry lines up. */
-  .pub-thumb-none { display: grid; place-items: center; width: 180px; aspect-ratio: 4 / 3; color: var(--muted); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; box-shadow: 3px 3px 0 var(--shadow); }
-  .pub-thumb-none .icon { width: 64px; height: 64px; }
-}
 .pub-body { min-width: 0; }
 .pub-body p { margin: 0 0 0.2rem; }
 /* Kind of publication (and its status, if not published yet) as small tags above the title. */

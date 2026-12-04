@@ -1,9 +1,4 @@
 <li class="pub" id="{{ pub.key }}">
-  {%- if pub.image %}
-  <div class="pub-thumb"><img src="/{{ pub.image }}" alt="" eleventy:widths="360,720" sizes="180px"></div>
-  {%- else %}
-  <div class="pub-thumb pub-thumb-none">{{ "orbit" | icon }}</div>
-  {%- endif %}
   <div class="pub-body">
     <p class="pub-meta"><span class="pub-kind kind-{{ pub.kind }}">{{ pub.kindLabel }}</span>{% if pub.status %}<span class="pub-status">{{ pub.status }}</span>{% endif %}</p>
     <p class="pub-title">{{ pub.title | escape }}</p>

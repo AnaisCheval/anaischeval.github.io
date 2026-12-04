@@ -125,7 +125,7 @@ tests/                 serve.js (GitHub-Pages-like static server), pages.js, sit
 - Publications page (2026-12-04): no J/C/P numbers (she did not like them). Each entry shows a tag
   for its kind and one for its status, which `publicationList` reads from the end of `venue`
   ("(accepted)", "(under review)", "(submitted)"); a submitted journal paper is `@unpublished` with
-  `pubtype = {journal}`. Each paper has its own 4:3 illustration (`content/img/pubs/<key>.*`).
+  `pubtype = {journal}`. The list has no pictures: she asked to remove them the same day.
 - `sweep-imaging/sweep_scenario.mp4` reproduces her seminar slide "Part 3 - Sweep Imaging Scenario"
   (2026-12-04): the map, then the callouts 1 to 5 in the slide's animation order, each one folding into
   its label when the next opens, with the roll and corridor animations inside callouts 1 and 2. The

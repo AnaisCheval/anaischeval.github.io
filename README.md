@@ -160,21 +160,15 @@ the site-only fields. The copy button gives visitors the entry without these fie
   url       = {https://doi.org/10.2514/6.2026-...},
   venue    = {AIAA SciTech Forum, Orlando, FL},
   pdf      = {https://hanspeterschaub.info/Papers/...pdf},
-  image    = {research/example/cover.poster.jpg},
   website  = {/example/},
   abstract = {...}
 }
 ```
 
-The header of `publications.bib` lists all site-only fields (`pubtype`, `venue`, `image`, `pdf`,
+The header of `publications.bib` lists all site-only fields (`pubtype`, `venue`, `pdf`,
 `website`, `code`, `video`, `award`, `abstract`, `hidden`, ...). The entry type sets the group:
 `@article` = journal, `@inproceedings` = conference, `@mastersthesis`/`@phdthesis` = thesis,
 `@misc` = preprint. Use `pubtype = {workshop}` for a workshop paper.
-
-**Illustration** (`image`): shown 4:3 next to the entry (hidden on phones). Give each paper its own:
-a 720×540 crop of one of its figures or video frames in `content/img/pubs/<key>.jpg`
-(e.g. `image = {img/pubs/cheval2027safety.jpg}`), or the cover poster of its project page.
-An entry without `image` shows a neutral frame with an orbit mark, so the list stays aligned.
 
 Above each title, the page shows the kind of publication as a tag (Journal, Conference, Thesis, ...)
 and, for a paper that is not published yet, its status (Accepted, Under review, Submitted), read from
