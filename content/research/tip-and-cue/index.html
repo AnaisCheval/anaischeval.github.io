@@ -16,20 +16,15 @@ cover: cover.mp4
 note: "Ongoing work: the last part of my PhD thesis, planned for 2027."
 ---
 
-<div class="cols center" style="--cols: 5fr 6fr">
-  <figure><video src="storyline.mp4" poster="storyline.poster.jpg" width="1200" height="1200" data-autoplay controls loop muted playsinline preload="none"></video><figcaption>The constellation: a sweep satellite (amber) detects an event and turns it into strip requests, hands them over to the cluster in sight, and the cluster shares the strips among its satellites (violet).</figcaption></figure>
-  <div>
-    <h2>Summary</h2>
-    <p class="small">
-      Continuous monitoring of the Earth needs two kinds of satellites: scanners that detect events such as floods, wildfires and storms over wide areas, and high-resolution imagers that take detailed pictures of them.
-      This work brings the parts of my thesis together.
-      One <a href="/sweep-imaging/">sweep imaging satellite</a> detects events and turns them into strip requests, and several clusters of <a href="/safe-strip-imaging/">strip imaging satellites</a> image those strips.
-    </p>
-    <p class="small">
-      The coordination is learned with reinforcement learning at two levels: first <strong>within a cluster</strong>, where the satellites must share the strips without imaging any of them twice, then <strong>across the constellation</strong>, where the sweep satellite can only talk to a cluster while it is in sight.
-    </p>
-  </div>
-</div>
+<h2>Summary</h2>
+<p>
+  Continuous monitoring of the Earth needs two kinds of satellites: scanners that detect events such as floods, wildfires and storms over wide areas, and high-resolution imagers that take detailed pictures of them.
+  This work brings the parts of my thesis together.
+  One <a href="/sweep-imaging/">sweep imaging satellite</a> detects events and turns them into strip requests, and several clusters of <a href="/safe-strip-imaging/">strip imaging satellites</a> image those strips.
+</p>
+<p>
+  The coordination is learned with reinforcement learning at two levels: first <strong>within a cluster</strong>, where the satellites must share the strips without imaging any of them twice, then <strong>across the constellation</strong>, where the sweep satellite can only talk to a cluster while it is in sight.
+</p>
 
 <h2>Learned communication within a cluster</h2>
 <div class="cols center">
