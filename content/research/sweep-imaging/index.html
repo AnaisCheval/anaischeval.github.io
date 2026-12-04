@@ -34,7 +34,7 @@ note: "Accepted at the AAS Guidance, Navigation and Control Conference, Breckenr
 </p>
 
 <h2>From nadir scanning to sweeping</h2>
-<figure><video src="sweep_scenario.mp4" poster="sweep_scenario.poster.jpg" width="1280" height="494" data-autoplay controls loop muted playsinline preload="none"></video><figcaption>One scenario over 2.7 orbits, one element at a time: the priority map under its cloud cover (gray), the nadir ground track (blue line), the ground reachable with roll (light blue band), and in black the part of the corridor the satellite observes at the start.</figcaption></figure>
+<figure><video src="sweep_scenario.mp4" poster="sweep_scenario.poster.jpg" width="1280" height="568" data-autoplay controls loop muted playsinline preload="none"></video><figcaption>One scenario over 2.7 orbits, one element at a time: the priority map under its cloud cover (gray), the nadir ground track (blue line), the ground reachable with roll (light blue band), and in black the part of the corridor the satellite observes at the start.</figcaption></figure>
 <ol class="small">
   <li><strong>Satellite.</strong> It steers its 100 km swath with a single degree of freedom, the roll angle, within &plusmn;40&deg; and at 0.29&deg;/s at most, from an altitude of 800 km.</li>
   <li><strong>Corridor.</strong> Rolling makes a corridor about 1,500 km wide reachable around the nadir track.</li>
@@ -50,7 +50,7 @@ note: "Accepted at the AAS Guidance, Navigation and Control Conference, Breckenr
   The reward is the priority swept under clear sky during the step; ground already swept earns nothing again.
   The satellite never sees the true clouds, only a forecast with a spatially correlated error, and never sees the maps globally: it observes the corridor it will overfly in the next 10 minutes.
 </p>
-<figure><video src="observation.mp4" poster="observation.poster.jpg" width="1280" height="236" data-autoplay controls loop muted playsinline preload="none"></video><figcaption>The observation: the priority (left) and the cloud forecast (right) of the corridor ahead, on a grid of 128 by 64 pixels in flight time and cross-track distance, plus the current roll angle.</figcaption></figure>
+<figure style="max-width: 760px"><video src="observation.mp4" poster="observation.poster.jpg" width="1280" height="236" data-autoplay controls loop muted playsinline preload="none"></video><figcaption>The observation: the priority (left) and the cloud forecast (right) of the corridor ahead, on a grid of 128 by 64 pixels in flight time and cross-track distance, plus the current roll angle.</figcaption></figure>
 
 <h2>Architecture</h2>
 <div class="cols center" style="--cols: 6fr 5fr">

@@ -129,7 +129,9 @@ tests/                 serve.js (GitHub-Pages-like static server), pages.js, sit
 - `sweep-imaging/sweep_scenario.mp4` reproduces her seminar slide "Part 3 - Sweep Imaging Scenario"
   (2026-12-04): the map, then the callouts 1 to 5 in the slide's animation order, each one folding into
   its label when the next opens, with the roll and corridor animations inside callouts 1 and 2. The
-  list under it repeats the callouts, which are too small to read on a phone.
+  frame is cropped to the figure (she asked to cut the white at the side), so callout 5, which sits
+  right of the figure in the slide, is placed on the map. The list under it repeats the callouts,
+  which are too small to read on a phone.
 - `strip-imaging/strip_scenario.mp4` (header and card cover) is the 3-strip clip of the safety page
   (`safe-strip-imaging/strip_resources.mp4`, from her SciTech 2027 slides) with the battery/wheel gauge
   box removed frame by frame (2026-12-04); the pixels behind it come from her earlier render of the same
