@@ -56,7 +56,7 @@
 {%- elsif pub.kind == "thesis" %}
 <meta name="citation_dissertation_institution" content="{{ pub.fields.school }}">
 {%- endif %}
-{%- for link in pub.links %}{% if link.label == "pdf" %}
+{%- for link in pub.links %}{% if link.field == "pdf" %}
 <meta name="citation_pdf_url" content="{{ link.url | absoluteUrl }}">
 {%- endif %}{% endfor %}
 <meta name="citation_abstract_html_url" content="{{ canonical }}">

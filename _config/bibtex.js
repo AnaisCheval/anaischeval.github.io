@@ -9,11 +9,13 @@ const SITE_FIELDS = new Set([
 ]);
 
 // Link fields, in display order. `url` and `eprint` are standard BibTeX.
+// Labels as shown on the Publications page; `url` shows as "DOI" when it is a doi.org link.
 const LINKS = [
-  ["pdf", "pdf"], ["url", "paper"], ["arxiv", "arxiv"], ["website", "website"],
-  ["code", "code"], ["video", "video"], ["dataset", "dataset"], ["poster", "poster"],
-  ["slides", "slides"], ["thesis", "thesis"],
+  ["pdf", "PDF"], ["url", "Paper"], ["arxiv", "arXiv"], ["website", "Project page"],
+  ["code", "Code"], ["video", "Video"], ["dataset", "Dataset"], ["poster", "Poster"],
+  ["slides", "Slides"], ["thesis", "Thesis"],
 ];
+const linkLabel = (field, label, url) => (field === "url" && /doi\.org\//.test(url) ? "DOI" : label);
 
 const KIND = {
   article: "journal", inproceedings: "conference", conference: "conference",
@@ -127,7 +129,7 @@ function toPublication(entry) {
     abstract: f.abstract && latexToText(f.abstract),
     image: f.image,
     hidden: f.hidden === "true",
-    links: LINKS.filter(([field]) => links[field]).map(([field, label]) => ({ label, url: links[field] })),
+    links: LINKS.filter(([field]) => links[field]).map(([field, label]) => ({ field, label: linkLabel(field, label, links[field]), url: links[field] })),
     fields: Object.fromEntries(Object.entries(f).map(([k, v]) => [k, latexToText(v)])),
     bibtex: toBibtex(entry),
   };

@@ -10,9 +10,9 @@
     <p class="pub-venue"><em>{{ pub.venue | escape }}</em>, {{ pub.year }}{% if pub.award %} · <span class="award">{{ pub.award | escape }}</span>{% endif %}</p>
     <p class="links">
       {%- if pub.abstract %}
-      <button type="button" class="toggle" aria-expanded="false" aria-controls="abs-{{ pub.key }}">abstract</button>
+      <button type="button" class="toggle" aria-expanded="false" aria-controls="abs-{{ pub.key }}">Abstract</button>
       {%- endif %}
-      <button type="button" class="toggle" aria-expanded="false" aria-controls="cite-{{ pub.key }}">bibtex</button>
+      <button type="button" class="toggle" aria-expanded="false" aria-controls="cite-{{ pub.key }}">BibTeX</button>
       {%- for link in pub.links %}
       <a href="{{ link.url }}">{{ link.label }}</a>
       {%- endfor %}
