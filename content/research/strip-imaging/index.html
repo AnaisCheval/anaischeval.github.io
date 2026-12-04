@@ -29,7 +29,7 @@ links:
 note: "Presented at AIAA SciTech 2026. The journal version, with the results below, is under review at the Journal of Aerospace Information Systems."
 ---
 
-<figure><video src="overview.mp4" width="1280" height="738" poster="overview.poster.jpg" controls loop muted playsinline preload="none"></video><figcaption>A super-agile satellite scanning a strip from Boulder to Phoenix, simulated in Basilisk and rendered in Vizard.</figcaption></figure>
+<figure><video src="strip_scenario.mp4" poster="strip_scenario.poster.jpg" width="1280" height="730" data-autoplay controls loop muted playsinline preload="none"></video><figcaption>A super-agile satellite imaging three consecutive strips in Basilisk. The bars show the transition (orange) and acquisition (green) phases of each strip.</figcaption></figure>
 
 <h2>Summary</h2>
 <p>
@@ -59,20 +59,15 @@ note: "Presented at AIAA SciTech 2026. The journal version, with the results bel
 <figure><img src="concept_picture.jpg" alt="Three snapshots of a satellite imaging a strip over the Earth"><figcaption>Three snapshots of a strip imaging mission: the pointing vector (blue) tracks the moving target point while the scan line vector (green) stays perpendicular to the scanning direction.</figcaption></figure>
 
 <h2>Problem</h2>
-<div class="cols center" style="--cols: 7fr 5fr">
-  <figure><video src="strip_scenario.mp4" poster="strip_scenario.poster.jpg" width="1280" height="730" data-autoplay controls loop muted playsinline preload="none"></video><figcaption>Three consecutive strips in Basilisk. The bars show the transition (orange) and acquisition (green) phases of each strip.</figcaption></figure>
-  <div>
-    <p class="small">
-      The scheduling problem is a partially observable semi-Markov decision process: each decision lasts as long as the transition and the acquisition it starts.
-      The agent observes the next N strips, ordered by the closing time of their imaging windows: their priority, geometry, acquisition speed, the attitude error it would start with, and the opening and closing times of their next window.
-    </p>
-    <p class="small">
-      Its action is <strong>hybrid</strong>: one of the N strips (discrete) and a transition time between 0 and 120 s (continuous).
-      The reward is the priority of each strip imaged for the first time.
-      The environment is built with <a href="https://github.com/AVSLab/bsk_rl">BSK-RL</a>, our open-source package of Gymnasium environments for spacecraft tasking on top of Basilisk.
-    </p>
-  </div>
-</div>
+<p>
+  The scheduling problem is a partially observable semi-Markov decision process: each decision lasts as long as the transition and the acquisition it starts.
+  The agent observes the next N strips, ordered by the closing time of their imaging windows: their priority, geometry, acquisition speed, the attitude error it would start with, and the opening and closing times of their next window.
+</p>
+<p>
+  Its action is <strong>hybrid</strong>: one of the N strips (discrete) and a transition time between 0 and 120 s (continuous).
+  The reward is the priority of each strip imaged for the first time.
+  The environment is built with <a href="https://github.com/AVSLab/bsk_rl">BSK-RL</a>, our open-source package of Gymnasium environments for spacecraft tasking on top of Basilisk.
+</p>
 
 <h2>HOP-PPO</h2>
 <div class="cols center" style="--cols: 6fr 5fr">

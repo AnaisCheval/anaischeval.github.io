@@ -22,8 +22,9 @@ links:
 note: "Accepted at the AIAA SciTech Forum, Orlando, FL, January 2027. A journal paper is in preparation."
 ---
 
+<figure><video src="strip_resources.mp4" poster="strip_resources.poster.jpg" width="1280" height="730" data-autoplay controls loop muted playsinline preload="none"></video><figcaption>A satellite imaging three consecutive strips in Basilisk under battery (B) and reaction wheel (RW) constraints. The bars show the transition and acquisition phases of each strip.</figcaption></figure>
+
 <h2>Summary</h2>
-<figure><img src="cover.jpg" alt="Three Basilisk snapshots of a satellite imaging consecutive strips over the Earth, with its battery and reaction wheel levels"><figcaption>A satellite imaging three consecutive strips in Basilisk, under battery (B) and reaction wheel (RW) constraints. In the last snapshot the battery is below the charge needed to cross the next eclipse and a wheel approaches its maximum speed: a recovery task is due.</figcaption></figure>
 <p>
   A satellite that only images eventually fails: imaging and slewing drain the battery, eclipses interrupt charging, and external torques build up the momentum of the reaction wheels.
   The scheduler must interleave imaging with <strong>charging</strong> (pointing the solar panels at the Sun) and <strong>desaturation</strong> (firing the thrusters to dump the wheel momentum), which earn nothing but keep the mission alive.
@@ -50,6 +51,7 @@ note: "Accepted at the AIAA SciTech Forum, Orlando, FL, January 2027. A journal 
     </p>
   </div>
 </div>
+<figure><video src="decision_step.mp4" poster="decision_step.poster.jpg" width="1280" height="576" data-autoplay controls loop muted playsinline preload="none"></video><figcaption>One decision step in several situations, with illustrative numbers. Depending on the resource tokens, the discrete actor images a strip, whose transition time the continuous actor then sets, charges the battery, or desaturates the wheels.</figcaption></figure>
 
 <h3>Results without shield</h3>
 <figure><img src="unshielded_benchmark.png" alt="Table of parameters, cumulative reward, missions survived and share of mission time per activity for five policies"><figcaption>The policies over the same 200 missions of 50 orbits (about 3.3 days each) with the battery and the reaction wheels. B: battery rule, W: wheel rule, I: imaging by the greedy heuristic.</figcaption></figure>
@@ -64,7 +66,7 @@ note: "Accepted at the AIAA SciTech Forum, Orlando, FL, January 2027. A journal 
   The resource-aware policy spends 19% and images <strong>81%</strong> of the time instead of 75%.
   Deciding the strips and the recovery jointly brings out new behaviors: it desaturates preferably in sunlight (24% of its desaturation time in eclipse, against 36%), starts desaturating at a lower wheel speed (36% of the limit, against 50%), which lowers the power the wheels draw, and favors strips whose consumption is balanced by passive charging.
 </p>
-<figure><img src="unshielded_showcase.png" alt="Battery state of charge, largest wheel speed and activity over 20 orbits of one mission for three policies, without and with the disturbance torque"><figcaption>Battery, largest wheel speed and activity over 20 orbits of one mission, without and with the disturbance torque. The resource-aware HOP-PPO charges once (ring), against 150 and 162 charging actions for the resource rules; the policy without resource management fails within five orbits.</figcaption></figure>
+<figure><video src="emergent_behavior.mp4" poster="emergent_behavior.poster.jpg" width="1280" height="860" data-autoplay controls loop muted playsinline preload="none"></video><figcaption>Battery, largest wheel speed and activity over one mission of 20 orbits, with the disturbance torque on the wheels. The resource-aware HOP-PPO charges once, against 162 times for the heuristic resource rules, and desaturates 81 times against 117.</figcaption></figure>
 
 <h2>A learned shield</h2>
 <p>
@@ -80,15 +82,8 @@ note: "Accepted at the AIAA SciTech Forum, Orlando, FL, January 2027. A journal 
   A random policy, however, rarely reaches low battery before an eclipse or high wheel speeds.
   The sampling policy is therefore trained by model-based RL to visit the state-action pairs that still lack samples, across 100 parallel workers that share their counts.
 </p>
-<figure>
-  <div class="grid" style="--cols: 3">
-    <img src="sampling_coverage.png" alt="Share of state-action pairs with at least 100 samples: 99.8% for the coverage-seeking policy, 49.0% for the random one">
-    <img src="sampling_never_visited.png" alt="Share of state-action pairs never visited by each policy as the samples accumulate">
-    <img src="sampling_distribution.png" alt="Distribution of the number of samples per state-action pair for each policy">
-  </div>
-  <img src="sampling_key.png" alt="Legend: coverage-seeking sampling policy and random policy">
-  <figcaption>Coverage of the state-action pairs outside the failure margins, with 20 million samples per policy. The coverage-seeking policy brings 99.8% of the pairs to at least 100 samples, against 49.0% for the random policy, and visits every pair within 1.6 million samples, whereas the random policy never visits 8.6% of them.</figcaption>
-</figure>
+<figure><video src="rollout_sampling.mp4" poster="rollout_sampling.poster.jpg" width="1280" height="808" data-autoplay controls loop muted playsinline preload="none"></video><figcaption>Samples collected by parallel workers in the space of battery level, eclipse information and wheel speed, one color per action. The random policy stays where the battery is high and the wheels are slow; the coverage-seeking policy reaches the states near failure as well.</figcaption></figure>
+<figure><video src="coverage_sampling.mp4" poster="coverage_sampling.poster.jpg" width="1280" height="594" data-autoplay controls loop muted playsinline preload="none"></video><figcaption>Coverage of the state-action pairs outside the failure margins as the samples accumulate, up to 20 million per policy. The coverage-seeking policy brings 99.8% of the pairs to at least 100 samples, against 49.0% for the random policy, and visits every pair within 1.6 million samples, whereas the random policy never visits 8.6% of them.</figcaption></figure>
 
 <h3>The shield</h3>
 <div class="cols center" style="--cols: 7fr 4fr">

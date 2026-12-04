@@ -143,7 +143,12 @@ test.describe("in the browser", () => {
     page.on("request", (req) => req.url().endsWith(".mp4") && videos.push(req.url()));
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/strip-imaging/", { waitUntil: "networkidle" });
-    expect(videos).toEqual([]);
+    // A header clip in the first screen plays at once; only the ones further down must wait.
+    const belowFold = await page.$$eval("video", (els) =>
+      els.filter((v) => v.getBoundingClientRect().top > innerHeight).map((v) => v.currentSrc || v.src),
+    );
+    expect(belowFold.length).toBeGreaterThan(0);
+    expect(videos.filter((url) => belowFold.includes(url))).toEqual([]);
   });
 
   test("copy BibTeX puts the clean entry on the clipboard", async ({ page, context }) => {

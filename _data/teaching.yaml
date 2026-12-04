@@ -9,9 +9,9 @@
   items:
     - date: Spring 2027
       role: Teaching Assistant
-      title: ASEN 5010 Spacecraft Dynamics and Control
+      title: ASEN 3404
       place: University of Colorado Boulder
-      text: Graduate course in the Ann and H.J. Smead Department of Aerospace Engineering Sciences on rigid-body kinematics, attitude dynamics and feedback control of spacecraft.
+      text: Undergraduate course in the Ann and H.J. Smead Department of Aerospace Engineering Sciences.
       upcoming: true
     - date: Spring 2027
       role: Guest Lecturer
@@ -26,12 +26,13 @@
       role: Seminar Speaker
       title: Smead Aerospace Seminar
       place: University of Colorado Boulder
-      text: <em>Enabling Autonomous and Safe Earth Observation through Transformer-Based Reinforcement Learning Architectures.</em> Department seminar for an audience ranging from first-year undergraduates to faculty, Friday, November 6, 10:40 a.m., AERO 111.
-      upcoming: true
+      text: <em>Enabling Autonomous and Safe Earth Observation through Transformer-Based Reinforcement Learning Architectures.</em> Department seminar given on November 6, 2026, in AERO 111, to an audience ranging from first-year undergraduates to faculty.
       image: img/teaching/Cheval_2026_Smead_Aerospace_Seminar.jpg
       links:
         - name: poster (pdf)
           url: /teaching/Cheval_2026_Smead_Aerospace_Seminar.pdf
+        - name: seminar page
+          url: https://www.colorado.edu/aerospace/2026/11/06/seminar-enabling-autonomous-and-safe-earth-observation-through-transformer-based
 
 - group: Tutoring
   items:
