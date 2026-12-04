@@ -122,6 +122,10 @@ tests/                 serve.js (GitHub-Pages-like static server), pages.js, sit
   "(accepted)" until the DOI exists. Set `bibkey:` on a project page only for published work: it emits
   the Google Scholar `citation_*` tags (`seo.liquid`). The MSc thesis PDF is hosted next to its page.
 - Facts on the research pages come from her prospectus and slides; do not invent numbers.
+- `strip-imaging/strip_scenario.mp4` (header and card cover) is the 3-strip clip of the safety page
+  (`safe-strip-imaging/strip_resources.mp4`, from her SciTech 2027 slides) with the battery/wheel gauge
+  box removed frame by frame (2026-12-04); the pixels behind it come from her earlier render of the same
+  recording. In these clips green means the imaging requirements are met, red that they are not.
 - Videos: H.264, level ≤ 4.0, yuv420p, ≤ 30 fps, `+faststart` (`scripts/media.sh`). Give each `<video>`
   `width`/`height` and a poster: every `X.mp4` has `X.poster.jpg` (`scripts/media.sh poster X.mp4`; a
   test checks it). Use `data-autoplay … preload="none"` for clips; `site.js` plays them while visible.

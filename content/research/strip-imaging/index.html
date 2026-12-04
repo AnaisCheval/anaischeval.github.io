@@ -1,5 +1,5 @@
 ---
-title: "Hybrid-Action Reinforcement Learning for Autonomous Strip Imaging"
+title: "Dual-Actor Transformer-Based Reinforcement Learning for Autonomous Strip Imaging"
 venue: "AIAA SciTech 2026 · AAS/AIAA Astrodynamics Specialist Conference 2025 · journal version under review"
 authors:
     - name: "Anaïs Cheval"
@@ -29,7 +29,7 @@ links:
 note: "Presented at AIAA SciTech 2026. The journal version, with the results below, is under review at the Journal of Aerospace Information Systems."
 ---
 
-<figure><video src="strip_scenario.mp4" poster="strip_scenario.poster.jpg" width="1280" height="730" data-autoplay controls loop muted playsinline preload="none"></video><figcaption>A super-agile satellite imaging three consecutive strips in Basilisk. On the ground, the <strong>green</strong> part of a strip is the part already imaged, and the <strong>red</strong> segment before its start is the pre-imaging path: during the transition, the target point moves along this extension of the strip at the acquisition speed, so that the attitude is settled when the strip begins. The bars at the top show the same transition (orange) and acquisition (green) phases over time.</figcaption></figure>
+<figure><video src="strip_scenario.mp4" poster="strip_scenario.poster.jpg" width="1280" height="730" data-autoplay controls loop muted playsinline preload="none"></video><figcaption>A super-agile satellite imaging three consecutive strips, chosen among the requests, in Basilisk. The ground swept by the camera is <strong>green</strong> where the imaging requirements are met and <strong>red</strong> where they are not. The bars at the top show the transition (orange) and acquisition (blue) phases of each strip, and the reward grows by the priority p of each strip imaged.</figcaption></figure>
 
 <h2>Summary</h2>
 <p>
