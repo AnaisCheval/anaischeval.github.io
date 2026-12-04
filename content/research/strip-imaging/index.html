@@ -10,7 +10,7 @@ affiliations:
     - name: "AVS Lab, Ann and H.J. Smead Department of Aerospace Engineering Sciences, University of Colorado Boulder"
       url: "https://hanspeterschaub.info/AVSlab.html"
 date: 2026-01-12
-description: "A super-agile satellite decides on board which strip to image next and how long to transition before scanning it. HOP-PPO chains a discrete and a continuous actor on a transformer encoder and earns 54.9% more reward per orbit than a tuned heuristic."
+description: "A super-agile satellite decides on board which strip to image next and how long to transition before scanning it. HOP-PPO chains a discrete and a continuous actor on a transformer encoder and earns 29.2% more reward per orbit than a heuristic, and 33.7% more on request distributions it was not trained on."
 cover: cover.mp4
 bibkey: cheval2026hybrid
 links:
@@ -42,7 +42,8 @@ note: "Presented at AIAA SciTech 2026. The journal version, with the results bel
 <p>
   The scheduler must choose the next strip <em>and</em> the transition time before its acquisition starts: long enough for the attitude to settle and the strip to come into view, short enough not to waste the pass.
   We propose <strong>HOP-PPO</strong>, an autoregressive hybrid-action PPO whose discrete actor picks the strip and whose continuous actor then picks its transition time, on top of a transformer encoder with one token per strip.
-  Over 100 missions of 24 hours, it earns <span class="hl-violet">54.9% more reward per orbit</span> than a tuned heuristic, and 28.3% more than the same policy with an MLP encoder, which has three times more parameters.
+  Over 100 missions of 24 hours, it earns <span class="hl-violet">29.2% more reward per orbit</span> than a heuristic, 25.2% more than the same policy with an MLP encoder, which has three times more parameters, and at least 36.9% more than discretized and standard hybrid RL methods.
+  On clustered and land- or sea-dominated requests that it never saw in training, it still earns <span class="hl-violet">33.7% more</span> than the heuristic.
 </p>
 
 <h2>From point imaging to strip imaging</h2>
@@ -61,10 +62,10 @@ note: "Presented at AIAA SciTech 2026. The journal version, with the results bel
 <h2>Problem</h2>
 <p>
   The scheduling problem is a partially observable semi-Markov decision process: each decision lasts as long as the transition and the acquisition it starts.
-  The agent observes the next N strips, ordered by the closing time of their imaging windows: their priority, geometry, acquisition speed, the attitude error it would start with, and the opening and closing times of their next window.
+  The agent observes the next N = 40 strips, ordered by the closing time of their imaging windows: their priority, start and end points, acquisition duration, the attitude error and rate it would start with, and the opening and closing times of their next window.
 </p>
 <p>
-  Its action is <strong>hybrid</strong>: one of the N strips (discrete) and a transition time between 0 and 120 s (continuous).
+  Its action is <strong>hybrid</strong>: one of the N strips (discrete) and a transition time between 0 and 300 s (continuous).
   The reward is the priority of each strip imaged for the first time.
   The environment is built with <a href="https://github.com/AVSLab/bsk_rl">BSK-RL</a>, our open-source package of Gymnasium environments for spacecraft tasking on top of Basilisk.
 </p>
@@ -83,32 +84,62 @@ note: "Presented at AIAA SciTech 2026. The journal version, with the results bel
 </div>
 
 <h2>Results</h2>
-<div class="cols center" style="--cols: 6fr 5fr">
-  <figure><img src="cum_reward_boxplot.png" alt="Box plot of the reward per orbit of each policy, with the improvement over the heuristic"><figcaption>Reward per orbit over the 100 evaluation missions. Squares: means; bars: improvement of the mean over the tuned heuristic; italic numbers: trainable parameters.</figcaption></figure>
+<figure><img src="journal_benchmark.png" alt="Box plots of the reward per orbit of each policy, with the gain of its mean over the heuristic"><figcaption>Reward per orbit over 100 missions of 24 hours. The percentages give the gain in mean reward over the heuristic.</figcaption></figure>
+<div class="cols center" style="--cols: 5fr 6fr">
   <div>
     <p class="small">
-      Each policy is evaluated on 100 missions of 24 hours (15 orbits) in a 600 km, 45&deg; orbit, with 2,000 to 5,000 random strips of 100 to 500 km.
-      The heuristic picks, among the strips reachable after a fixed transition time, the one with the highest priority per second; the best fixed time, 80 s, is used.
-    </p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Policy</th><th>Parameters</th><th>vs heuristic</th></tr></thead>
-        <tbody>
-          <tr class="ours"><td>HOP-PPO (transformer)</td><td>4.2 M</td><td>+54.9%</td></tr>
-          <tr><td>HOP-PPO, MLP encoder</td><td>12.1 M</td><td>+20.7%</td></tr>
-          <tr><td>Discrete PPO, best grid</td><td>9.6 M</td><td>+10.4%</td></tr>
-          <tr><td>Discrete PPO, finest grid</td><td>10.4 M</td><td>+6.0%</td></tr>
-          <tr><td>H-PPO</td><td>15.8 M</td><td>&minus;21%</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small">
-      The transformer gains 28.3% over the MLP encoder with three times fewer parameters.
-      Discretizing the transition time grows the action space and helps less, and the generic hybrid PPO, which is not autoregressive, does worse than the heuristic.
-      In the earlier conference version, HOP-PPO outperformed the heuristic by 36.3% and the discretized and generic hybrid methods by at least 25.9%.
+      Each policy is evaluated on the same 100 missions of 24 hours (15 orbits) in a 600 km, 45&deg; orbit, with 2,000 to 5,000 strips of 100 to 500 km spread uniformly over the globe, the distribution used in training.
+      The heuristic greedily maximizes the priority per unit of time; it estimates the transition time of each strip with an affine function of the rotation angle, fitted so that about 98% of its attempts meet the attitude requirement.
     </p>
   </div>
+  <section class="table-wrap" tabindex="0" aria-label="Benchmark of the policies">
+    <table>
+      <thead><tr><th>Policy</th><th>Parameters</th><th>Time per decision</th><th>vs heuristic</th></tr></thead>
+      <tbody>
+        <tr class="ours"><td>HOP-PPO (transformer)</td><td>3.0 M</td><td>1.2 ms</td><td>+29.2%</td></tr>
+        <tr><td>HOP-PPO, MLP encoder</td><td>8.9 M</td><td>0.5 ms</td><td>+3.2%</td></tr>
+        <tr><td>Discrete PPO, 60 s grid</td><td>4.9 M</td><td>0.2 ms</td><td>&minus;5.6%</td></tr>
+        <tr><td>Discrete PPO, 15 s grid</td><td>5.8 M</td><td>0.3 ms</td><td>&minus;9.3%</td></tr>
+        <tr><td>H-PPO</td><td>11.1 M</td><td>0.6 ms</td><td>&minus;32.6%</td></tr>
+      </tbody>
+    </table>
+  </section>
 </div>
+<p>
+  Only the two HOP-PPO variants beat the heuristic.
+  Discretizing the transition time multiplies the size of the action space, and a finer grid does worse: the best grid, 60 s, stays 5.6% below the heuristic.
+  The standard hybrid PPO, H-PPO, outputs a transition time for every candidate strip and shares one encoder between its two actors, which does not fit a problem with 40 candidates.
+  The transformer encoder adds <strong>25.2%</strong> over the MLP encoder with three times fewer parameters (counted at inference), because its weights are shared across the strips.
+  Applying them to every strip makes a decision take 1.2 ms on one CPU thread, which is negligible on board, since consecutive decisions are at least 25 s apart.
+  In the earlier conference version, HOP-PPO outperformed the heuristic by 36.3% and the discretized and generic hybrid methods by at least 25.9%.
+</p>
+
+<h3>Inside the policy</h3>
+<figure><img src="interpretability.png" alt="Share of the score of the selected strip per input category, and attention of each layer against the rank of the strips by window opening, with Spearman correlations per head"><figcaption>Left: share of each input category in the score of the selected strip (gradient &times; input attribution). Right: attention of the selected strip to the other strips, relative to uniform attention, per layer, with the Spearman correlations of each head with the window opening and the priority.</figcaption></figure>
+<p>
+  The score of the selected strip depends on all its features, and the largest share, <strong>29%</strong>, comes from the <em>other</em> strips: each strip is judged in the context of its competitors, whereas the heuristic scores each strip on its own.
+  The attention layers specialize.
+  The first layer looks at the strips whose window opens soonest, with 1.7 times the uniform attention for the earliest against 0.7 for the latest, in all its heads.
+  The deeper layers attend to the strips that open later and to other criteria, such as a high priority, with correlations up to +0.7.
+</p>
+
+<h3>Realistic request distributions</h3>
+<p>
+  Real requests are not spread uniformly: they gather on land or at sea, and in clusters, such as an area split into adjacent strips or a river or a coastline split into a chain of strips.
+  The same policy, trained only on isolated uniform strips, is evaluated against the heuristic on 240 missions over six scenarios that combine the arrangement of the strips (isolated, clusters or mixed) with their placement (uniform, or land- or sea-dominated).
+</p>
+<figure><img src="advanced_gain.png" alt="Gain of HOP-PPO over the heuristic per scenario and per number of strips, and total gain per scenario with 95% intervals"><figcaption>Gain in mean reward per orbit over the heuristic, by scenario and initial number of strips (left), and in total with a 95% interval over the seeds (right).</figcaption></figure>
+<p>
+  HOP-PPO beats the heuristic in every scenario and at every density: by <strong>33.7%</strong> overall, and by 30.7% to 37.3% per scenario.
+  The gap widens with the number of requests, from 21&ndash;24% with 2,000 strips to 37&ndash;49% with 5,000, as the combinatorial problem grows.
+  Training directly on these scenarios improves the reward by no more than 2% in any of them.
+</p>
+<figure><img src="advanced_behavior.png" alt="Mean transition and acquisition durations, and attempts per orbit with the mean priority of the imaged strips, for HOP-PPO and the heuristic"><figcaption>Mean task duration, split into transition and acquisition (left), and attempts per orbit with the mean priority of the imaged strips (right), against the initial number of strips.</figcaption></figure>
+<p>
+  The two policies select strips differently.
+  The heuristic goes for the highest priorities (0.78 to 0.80 on average, against 0.72 to 0.77), while HOP-PPO shortens each task: its transitions are <strong>60% to 68% shorter</strong>, from 33 to 22 s against 83 to 69 s as the density grows.
+  It plans sequences of strips that need shorter transitions, and it sets less conservative transition times than the affine estimate of the heuristic, so it images <strong>32% to 44% more strips</strong> per orbit.
+</p>
 
 <h2>Publications</h2>
 <ul class="small">
