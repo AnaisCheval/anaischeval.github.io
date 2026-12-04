@@ -136,8 +136,10 @@ tests/                 serve.js (GitHub-Pages-like static server), pages.js, sit
   (`safe-strip-imaging/strip_resources.mp4`, from her SciTech 2027 slides) with the battery/wheel gauge
   box removed frame by frame (2026-12-04); the pixels behind it come from her earlier render of the same
   recording. In these clips green means the imaging requirements are met, red that they are not.
-  The homepage card of that project (`cover.mp4`) is her earlier clip of one strip being imaged, so
-  that it differs from the card of the safety project below it (2026-12-04).
+  The homepage card of that project (`cover.mp4`) is a close-up of the same clip: a 480×360 window
+  that follows the satellite, without the bars, the reward counter and the legend, so that it differs
+  from the card of the safety project next to it (2026-12-04; she first asked for her earlier
+  single-strip clip, then for this zoom instead).
 - The safety project's card (`safe-strip-imaging/cover.mp4`) is `strip_resources.mp4` centred in a 4:3
   frame of space, so the card is the same size as the others without cropping the strip bars, the
   gauges or the legend (2026-12-04). The bands above and below hold a static starfield (blended with
