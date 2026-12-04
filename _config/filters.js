@@ -8,7 +8,9 @@ import site from "../_data/site.json" with { type: "json" };
 // Front matter may use Bootstrap Icons names (`bi-github`); map the few that differ.
 const ICON_ALIASES = { xbox: "journal-text", scholar: "mortarboard", website: "globe2", external: "box-arrow-up-right" };
 const KIND_ORDER = ["journal", "conference", "workshop", "thesis", "preprint", "other"];
-const KIND_LETTER = { journal: "J", conference: "C", workshop: "W", thesis: "T", preprint: "P", other: "O" };
+const KIND_NAME = { journal: "Journal", conference: "Conference", workshop: "Workshop", thesis: "Thesis", preprint: "Preprint", other: "Other" };
+// Status written at the end of `venue`, e.g. "... (accepted)": shown as its own tag on the publications page.
+const STATUS = /\s*\((accepted|submitted|under review|in press|to appear)\)\s*$/i;
 
 // Sitemap <lastmod>: the day of the last commit that touched the page's sources, never its `date`
 // (the publication date of a paper, which can be in the future). A project page counts its whole folder
@@ -72,17 +74,25 @@ async function ogImage(src, shape) {
   return absoluteUrl(stats.jpeg[0].url);
 }
 
-// Visible publications, numbered per kind (J3, C2, ...), grouped by year, newest first.
+// Visible publications grouped by year, newest first; in a year, journals first. Each one gets
+// `kindLabel` (Journal, Conference, ...), `status` (Accepted, Under review, ... or none) and
+// `venueName` (the venue without that status).
 function publicationList(pubs) {
   const visible = pubs.filter((p) => !p.hidden);
-  const left = {};
-  for (const p of visible) left[p.kind] = (left[p.kind] ?? 0) + 1;
   const years = [...new Set(visible.map((p) => p.year))].sort((a, b) => b - a);
   return years.map((year) => {
     const items = visible
       .filter((p) => p.year === year)
       .sort((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || b.date.localeCompare(a.date))
-      .map((p) => ({ ...p, label: `${KIND_LETTER[p.kind] ?? "O"}${left[p.kind]--}` }));
+      .map((p) => {
+        const status = p.venue.match(STATUS)?.[1].toLowerCase();
+        return {
+          ...p,
+          kindLabel: KIND_NAME[p.kind] ?? KIND_NAME.other,
+          status: status && status[0].toUpperCase() + status.slice(1),
+          venueName: p.venue.replace(STATUS, ""),
+        };
+      });
     return { year, items };
   });
 }

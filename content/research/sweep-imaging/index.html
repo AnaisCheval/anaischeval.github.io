@@ -1,6 +1,6 @@
 ---
 title: "Vision-Transformer-Based Reinforcement Learning for Satellite Sweep Imaging under Clouds"
-venue: "AAS Guidance, Navigation and Control Conference 2027 (submitted)"
+venue: "AAS Guidance, Navigation and Control Conference 2027 (accepted)"
 authors:
     - name: "Anaïs Cheval"
       url: "/"
@@ -13,13 +13,13 @@ date: 2027-02-05
 description: "A medium-resolution satellite rolls its scan line across a 1,500 km corridor to sweep a continuous priority map, trading priority against a cloud forecast. A roll-conditioned vision transformer earns 51% more than nadir scanning and loses less of its sweep to clouds."
 cover: cover.mp4
 links:
-    - name: Paper (submitted)
+    - name: Preprint (soon)
       icon: bi-file-earmark-pdf
       url: ""
     - name: BSK-RL
       icon: bi-github
       url: "https://github.com/AVSLab/bsk_rl"
-note: "Submitted to the AAS Guidance, Navigation and Control Conference, Breckenridge, CO, February 2027. A journal paper is in preparation."
+note: "Accepted at the AAS Guidance, Navigation and Control Conference, Breckenridge, CO, February 2027. A journal paper is in preparation."
 ---
 
 <h2>Summary</h2>
@@ -34,15 +34,14 @@ note: "Submitted to the AAS Guidance, Navigation and Control Conference, Brecken
 </p>
 
 <h2>From nadir scanning to sweeping</h2>
-<div class="cols">
-  <figure><video src="roll.mp4" poster="roll.poster.jpg" width="640" height="360" data-autoplay controls loop muted playsinline preload="none"></video><figcaption>The satellite steers its 100 km swath with a single degree of freedom, the roll angle, up to 40&deg; at 0.29&deg;/s.</figcaption></figure>
-  <figure><video src="corridor.mp4" poster="corridor.poster.jpg" width="640" height="360" data-autoplay controls loop muted playsinline preload="none"></video><figcaption>Seen from above, rolling sweeps a corridor about 1,500 km wide around the nadir track, from an altitude of 800 km.</figcaption></figure>
-</div>
-<figure><img src="sweep_environment.jpg" alt="World map of a priority map under its cloud cover, with the ground track and the reachable band"><figcaption>One scenario over 2.7 orbits: the priority map under its cloud cover (gray), the ground reachable with roll (light blue band) and the nadir ground track (blue line).</figcaption></figure>
-<p>
-  The priority map is the union of 1,000 to 2,000 hot spots, half of them on coastal land.
-  The synthetic cloud cover follows the cloud fractions observed by MODIS, and an image counts only where the cloud fraction is below 0.65, which leaves roughly half of the priority under clear sky.
-</p>
+<figure><video src="sweep_scenario.mp4" poster="sweep_scenario.poster.jpg" width="1280" height="494" data-autoplay controls loop muted playsinline preload="none"></video><figcaption>One scenario over 2.7 orbits, one element at a time: the priority map under its cloud cover (gray), the nadir ground track (blue line), the ground reachable with roll (light blue band), and in black the part of the corridor the satellite observes at the start.</figcaption></figure>
+<ol class="small">
+  <li><strong>Satellite.</strong> It steers its 100 km swath with a single degree of freedom, the roll angle, within &plusmn;40&deg; and at 0.29&deg;/s at most, from an altitude of 800 km.</li>
+  <li><strong>Corridor.</strong> Rolling makes a corridor about 1,500 km wide reachable around the nadir track.</li>
+  <li><strong>Priority map.</strong> 1,000 to 2,000 random hot spots, mostly on land; each one extends from its peak to zero over a radius of 10 to 500 km.</li>
+  <li><strong>Clouds.</strong> A synthetic cover made from fractal noise, with the mean cloud fractions observed by MODIS: 0.70 over the oceans and 0.55 over land.</li>
+  <li><strong>Detection.</strong> An event is detectable only below a cloud cover of 0.65, which leaves about half of the priority.</li>
+</ol>
 
 <h2>Problem</h2>
 <p>
@@ -90,5 +89,5 @@ note: "Submitted to the AAS Guidance, Navigation and Control Conference, Brecken
 
 <h2>Publication</h2>
 <ul class="small">
-  <li>A. Cheval and H. Schaub, &ldquo;Vision-Transformer-Based Reinforcement Learning for Satellite Sweep Imaging over Continuous Priority Maps under Clouds,&rdquo; <em>AAS Guidance, Navigation and Control Conference</em>, Breckenridge, CO, February 2027 (submitted).</li>
+  <li>A. Cheval and H. Schaub, &ldquo;Vision-Transformer-Based Reinforcement Learning for Satellite Sweep Imaging over Continuous Priority Maps under Clouds,&rdquo; <em>AAS Guidance, Navigation and Control Conference</em>, Breckenridge, CO, February 2027 (accepted).</li>
 </ul>

@@ -171,9 +171,14 @@ The header of `publications.bib` lists all site-only fields (`pubtype`, `venue`,
 `@article` = journal, `@inproceedings` = conference, `@mastersthesis`/`@phdthesis` = thesis,
 `@misc` = preprint. Use `pubtype = {workshop}` for a workshop paper.
 
-**Thumbnail** (`image`): the cover poster of the project page, or, for a paper without a page, a square
-crop of one of its figures in `content/img/pubs/` (e.g. `image = {img/pubs/ludwig2026trusted.png}`).
-An entry without `image` shows a neutral square with an orbit mark, so the list stays aligned.
+**Illustration** (`image`): shown 4:3 next to the entry (hidden on phones). Give each paper its own:
+a 720×540 crop of one of its figures or video frames in `content/img/pubs/<key>.jpg`
+(e.g. `image = {img/pubs/cheval2027safety.jpg}`), or the cover poster of its project page.
+An entry without `image` shows a neutral frame with an orbit mark, so the list stays aligned.
+
+Above each title, the page shows the kind of publication as a tag (Journal, Conference, Thesis, ...)
+and, for a paper that is not published yet, its status (Accepted, Under review, Submitted), read from
+the end of `venue`.
 
 Write names in UTF-8 (`Anaïs`, not `Ana{\"\i}s`): the name must match `author_in_papers` in
 `_data/site.json` ("Anaïs Cheval", as in the papers; the site shows "Anaïs Pascale Cheval") to show
@@ -181,8 +186,9 @@ in bold. Keys use letters, digits and `_` only.
 
 **Status of a paper.**
 
-- **Submitted or under review:** `@unpublished` (listed with the label P), the status in `venue`, e.g.
-  `venue = {Journal of Aerospace Information Systems (under review)}`.
+- **Submitted or under review:** `@unpublished`, the status in `venue`, e.g.
+  `venue = {Journal of Aerospace Information Systems (under review)}`, and `pubtype = {journal}` (or
+  `{conference}`) so that it is tagged with the kind of venue; without it the tag is "Preprint".
 - **Accepted:** `@inproceedings` (or `@article`), and the venue ends with `(accepted)`.
 - **Published:** add `doi`, `url` and, if available, `pdf`; remove `(accepted)`. Only now set `bibkey:` on
   its project page.

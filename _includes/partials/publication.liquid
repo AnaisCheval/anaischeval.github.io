@@ -1,13 +1,14 @@
 <li class="pub" id="{{ pub.key }}">
   {%- if pub.image %}
-  <div class="pub-thumb"><img src="/{{ pub.image }}" alt="" eleventy:widths="240,480" sizes="120px"></div>
+  <div class="pub-thumb"><img src="/{{ pub.image }}" alt="" eleventy:widths="360,720" sizes="180px"></div>
   {%- else %}
   <div class="pub-thumb pub-thumb-none">{{ "orbit" | icon }}</div>
   {%- endif %}
   <div class="pub-body">
-    <p class="pub-title"><span class="pub-label">{{ pub.label }}</span> {{ pub.title | escape }}</p>
+    <p class="pub-meta"><span class="pub-kind kind-{{ pub.kind }}">{{ pub.kindLabel }}</span>{% if pub.status %}<span class="pub-status">{{ pub.status }}</span>{% endif %}</p>
+    <p class="pub-title">{{ pub.title | escape }}</p>
     <p class="pub-authors">{% for a in pub.authors %}{% if a == site.author_in_papers %}<strong>{{ a | escape }}</strong>{% else %}{{ a | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
-    <p class="pub-venue"><em>{{ pub.venue | escape }}</em>, {{ pub.year }}{% if pub.award %} · <span class="award">{{ pub.award | escape }}</span>{% endif %}</p>
+    <p class="pub-venue"><em>{{ pub.venueName | escape }}</em>, {{ pub.year }}{% if pub.award %} · <span class="award">{{ pub.award | escape }}</span>{% endif %}</p>
     <p class="links">
       {%- if pub.abstract %}
       <button type="button" class="toggle" aria-expanded="false" aria-controls="abs-{{ pub.key }}">Abstract</button>

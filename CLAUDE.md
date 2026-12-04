@@ -122,6 +122,14 @@ tests/                 serve.js (GitHub-Pages-like static server), pages.js, sit
   "(accepted)" until the DOI exists. Set `bibkey:` on a project page only for published work: it emits
   the Google Scholar `citation_*` tags (`seo.liquid`). The MSc thesis PDF is hosted next to its page.
 - Facts on the research pages come from her prospectus and slides; do not invent numbers.
+- Publications page (2026-12-04): no J/C/P numbers (she did not like them). Each entry shows a tag
+  for its kind and one for its status, which `publicationList` reads from the end of `venue`
+  ("(accepted)", "(under review)", "(submitted)"); a submitted journal paper is `@unpublished` with
+  `pubtype = {journal}`. Each paper has its own 4:3 illustration (`content/img/pubs/<key>.*`).
+- `sweep-imaging/sweep_scenario.mp4` reproduces her seminar slide "Part 3 - Sweep Imaging Scenario"
+  (2026-12-04): the map, then the callouts 1 to 5 in the slide's animation order, each one folding into
+  its label when the next opens, with the roll and corridor animations inside callouts 1 and 2. The
+  list under it repeats the callouts, which are too small to read on a phone.
 - `strip-imaging/strip_scenario.mp4` (header and card cover) is the 3-strip clip of the safety page
   (`safe-strip-imaging/strip_resources.mp4`, from her SciTech 2027 slides) with the battery/wheel gauge
   box removed frame by frame (2026-12-04); the pixels behind it come from her earlier render of the same

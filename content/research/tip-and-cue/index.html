@@ -32,38 +32,50 @@ note: "Ongoing work: the last part of my PhD thesis, planned for 2027."
 </div>
 
 <h2>Learned communication within a cluster</h2>
-<figure><video src="cluster_messages.mp4" poster="cluster_messages.poster.jpg" width="1280" height="520" data-autoplay controls loop muted playsinline preload="none"></video><figcaption>A cluster in train formation: the satellites fly on the same orbit a few minutes apart and broadcast messages after each decision, so that each strip is imaged by one of them only.</figcaption></figure>
+<div class="cols center">
+  <div>
+    <p class="small">
+      The satellites of a cluster fly in train formation, on the same orbit a few minutes apart.
+      They share the request set and see nearly the same ground, so most strips can be imaged by any of them.
+    </p>
+    <ul class="small">
+      <li><strong>Asynchronous decisions.</strong> Each satellite decides when its previous task ends, and a strip imaged by one disappears from the requests of the others.</li>
+      <li><strong>Cooperative reward.</strong> A second image of the same strip earns nothing.</li>
+      <li><strong>Messages.</strong> After each decision, a satellite broadcasts a message to its teammates, so that each strip is imaged by one of them only.</li>
+    </ul>
+  </div>
+  <figure><video src="cluster_messages.mp4" poster="cluster_messages.poster.jpg" width="1280" height="520" data-autoplay controls loop muted playsinline preload="none"></video><figcaption>Four satellites of a cluster sharing the strips ahead of them: each one broadcasts a message after its decision.</figcaption></figure>
+</div>
 <div class="cols center" style="--cols: 5fr 6fr">
   <figure><img src="cluster_architecture.png" alt="Policy of one satellite of the cluster, with teammate tokens and a message head"><figcaption>Policy of one satellite of the cluster.</figcaption></figure>
   <div>
     <p class="small">
-      The satellites of a cluster share the request set and see nearly the same ground, so most strips can be imaged by any of them.
-      Each one decides asynchronously, when its previous task ends, and a strip imaged by one disappears from the requests of the others.
-      The reward is cooperative: a second image of the same strip earns nothing.
+      Every satellite runs the same policy, the <a href="/safe-strip-imaging/">safety-aware HOP-PPO</a>, with two additions:
     </p>
+    <ul class="small">
+      <li><strong>One token per teammate</strong>, holding its last message, its along-track offset and the age of the message.</li>
+      <li><strong>A message head</strong>, which turns the pooled output of the transformer into the message broadcast to the teammates.</li>
+    </ul>
     <p class="small">
-      Every satellite runs the same policy, the <a href="/safe-strip-imaging/">safety-aware HOP-PPO</a> with two additions:
-      one input token per teammate, holding its last message, its along-track offset and the age of the message;
-      and a message head, which turns the pooled output of the transformer into the message broadcast to the teammates.
       The messages are learned end to end with a centralized critic, and executed in a decentralized way, each satellite running its own copy.
-      The learned messages will be compared with intent sharing, where satellites broadcast the task they chose (<a href="https://hanspeterschaub.info/Papers/Stephenson2025.pdf">Stephenson et al.</a>).
+      They will be compared with intent sharing, where satellites broadcast the task they chose (<a href="https://hanspeterschaub.info/Papers/Stephenson2025.pdf">Stephenson et al.</a>).
     </p>
   </div>
 </div>
 
 <h2>Tip and cue across the constellation</h2>
-<div class="cols center" style="--cols: 5fr 6fr">
-  <figure><video src="handoff.mp4" poster="handoff.poster.jpg" width="1200" height="1200" data-autoplay controls loop muted playsinline preload="none"></video><figcaption>At each contact, the sweep satellite chooses between sweeping and communicating, and which requests to hand over to the cluster in sight.</figcaption></figure>
+<div class="cols center" style="--cols: 6fr 5fr">
   <div>
     <p class="small">
       The sweep satellite flies on a higher orbit than the clusters and can only communicate with one while it is in line of sight, a few minutes at a time.
       As in NASA's Sensorweb, each event it detects becomes a set of strip requests whose priority decays with time.
     </p>
-    <p class="small">
-      At each contact, it decides for every pending request whether to hand it over to the cluster in sight or keep it for a cluster met later, depending on their orbits, their resources and the strips they already hold.
-      It is rewarded with the priority each of its requests still has when a strip satellite images it, so an early hand-over to the right cluster earns more.
-      Its <a href="/sweep-imaging/">vision transformer</a> gains the messages of the clusters and one token per pending request as inputs, and a sweep-or-communicate decision with one keep-or-send output per request.
-      It will be compared with a heuristic that stops sweeping whenever a cluster is in sight with requests pending, and hands them all over.
-    </p>
+    <ul class="small">
+      <li><strong>Decision.</strong> At each contact, it chooses between sweeping and communicating, and for every pending request whether to hand it over to the cluster in sight or keep it for a cluster met later, depending on their orbits, their resources and the strips they already hold.</li>
+      <li><strong>Reward.</strong> The priority each of its requests still has when a strip satellite images it, so an early hand-over to the right cluster earns more.</li>
+      <li><strong>Policy.</strong> Its <a href="/sweep-imaging/">vision transformer</a> gains the messages of the clusters and one token per pending request as inputs, and a sweep-or-communicate decision with one keep-or-send output per request.</li>
+      <li><strong>Baseline.</strong> A heuristic that stops sweeping whenever a cluster is in sight with requests pending, and hands them all over.</li>
+    </ul>
   </div>
+  <figure><video src="handoff.mp4" poster="handoff.poster.jpg" width="1200" height="1200" data-autoplay controls loop muted playsinline preload="none"></video><figcaption>A contact between the sweep satellite and a cluster: sweep or communicate, and which requests to hand over.</figcaption></figure>
 </div>

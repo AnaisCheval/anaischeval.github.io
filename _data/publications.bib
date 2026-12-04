@@ -4,8 +4,8 @@
 % Site-only fields (not in the copied BibTeX):
 %   pubtype   journal | conference | workshop | thesis | preprint | other (default from the entry type)
 %   venue     display name of the venue (default: journal / booktitle / school)
-%   image     thumbnail, path from content/ (e.g. research/<slug>/cover.poster.jpg; for a paper
-%             without a project page, a square figure in img/pubs/). Without one, an orbit mark shows.
+%   image     illustration, path from content/, shown 4:3 (a 720x540 crop in img/pubs/<key>.jpg, or
+%             research/<slug>/cover.poster.jpg). Give each paper its own. Without one, an orbit mark shows.
 %   pdf, website, code, video, dataset, poster, slides, thesis   links (a local path or a URL)
 %   award     short note shown after the venue, e.g. Best paper award
 %   abstract  shown in a collapsible block
@@ -13,8 +13,10 @@
 % Standard fields that also make links: url (shown as "DOI" for a doi.org link, else "Paper"), eprint + archiveprefix = {arXiv}.
 %
 % Status of a paper (see README.md):
-%   submitted / under review   @unpublished (label P), status in `venue`, e.g. "... (under review)"
+%   submitted / under review   @unpublished, status in `venue`, e.g. "... (under review)", and
+%                              pubtype = {journal} or {conference} (else it is tagged "Preprint")
 %   accepted                   @inproceedings or @article, venue ends with "(accepted)"
+% The page shows the kind (Journal, Conference, Thesis, ...) and that status as tags above the title.
 %   published                  add doi + url (+ pdf), drop "(accepted)"
 % Write names in UTF-8 (Anaïs), not LaTeX accents. Keys: letters, digits and _ only.
 
@@ -28,16 +30,17 @@
   venue   = {AIAA SciTech Forum, Orlando, FL (accepted)},
   pdf     = {/safe-strip-imaging/Cheval_2027_SciTech_preprint.pdf},
   website = {/safe-strip-imaging/},
-  image   = {research/safe-strip-imaging/cover.jpg}
+  image   = {img/pubs/cheval2027safety.jpg}
 }
 
-@unpublished{cheval2027sweep,
-  title  = {Vision-Transformer-Based Reinforcement Learning for Satellite Sweep Imaging over Continuous Priority Maps under Clouds},
-  author = {Cheval, Anaïs and Schaub, Hanspeter},
-  note   = {Submitted to the AAS Guidance, Navigation and Control Conference},
-  year   = {2027},
-  month  = feb,
-  venue   = {AAS Guidance, Navigation and Control Conference, Breckenridge, CO (submitted)},
+@inproceedings{cheval2027sweep,
+  title     = {Vision-Transformer-Based Reinforcement Learning for Satellite Sweep Imaging over Continuous Priority Maps under Clouds},
+  author    = {Cheval, Anaïs and Schaub, Hanspeter},
+  booktitle = {AAS Guidance, Navigation and Control Conference},
+  address   = {Breckenridge, CO},
+  year      = {2027},
+  month     = feb,
+  venue   = {AAS Guidance, Navigation and Control Conference, Breckenridge, CO (accepted)},
   website = {/sweep-imaging/},
   image   = {research/sweep-imaging/cover.poster.jpg}
 }
@@ -48,9 +51,10 @@
   note   = {Under review at the Journal of Aerospace Information Systems},
   year   = {2026},
   venue   = {Journal of Aerospace Information Systems (under review)},
+  pubtype = {journal},
   pdf     = {/strip-imaging/Cheval_2026_JAIS_preprint.pdf},
   website = {/strip-imaging/},
-  image   = {research/strip-imaging/cover.poster.jpg}
+  image   = {img/pubs/cheval2026dualactor.png}
 }
 
 @inproceedings{cheval2026hybrid,
@@ -65,7 +69,7 @@
   venue   = {AIAA SciTech Forum, Orlando, FL},
   pdf     = {https://hanspeterschaub.info/Papers/Cheval2026.pdf},
   website = {/strip-imaging/},
-  image   = {research/strip-imaging/cover.poster.jpg},
+  image   = {img/pubs/cheval2026hybrid.jpg},
   abstract = {This paper investigates the use of Deep Reinforcement Learning (DRL) to address the scheduling problem for strip imaging tasks in the context of Super-Agile Earth-Observing Satellites (SAEOS). While DRL has proven effective for discrete point-target scheduling, existing literature has not considered the additional complexities of strip imaging tasks. Unlike static point targets, strip imaging requires tracking a moving reference point along a strip's central line, imposing strict constraints on transition times between tasks to satisfy field-of-view, attitude, and acquisition-speed requirements. As a result, the scheduler must not only select the next task to image but also accurately estimate the transition time required before starting image acquisition. To address these challenges, the strip-imaging scheduling problem is formulated as a Partially Observable semi-Markov Decision Process (POsMDP) with a hybrid action space, and a DRL framework specifically tailored for this problem HOP-PPO (Hybrid Observation task Planning-oriented Proximal Policy Optimization) is introduced. HOP-PPO employs a dual-actor architecture to effectively handle the hybrid action space and incorporates a transformer-based observation encoder to capture structural dependencies among tasks. A custom training environment is constructed using BSK-RL, a Python package based on Basilisk, which enables the creation of Gymnasium environments tailored for spacecraft task scheduling. Experimental results demonstrate that HOP-PPO outperforms the heuristic baseline by 36.3% in mean cumulative reward and achieves at least 25.9% superior performance compared to discretization-based and standard hybrid DRL methods.}
 }
 
@@ -95,7 +99,7 @@
   venue   = {AAS/AIAA Astrodynamics Specialist Conference, Boston, MA},
   pdf     = {https://hanspeterschaub.info/Papers/Cheval2025b.pdf},
   website = {/strip-imaging/},
-  image   = {research/strip-imaging/cover.poster.jpg},
+  image   = {img/pubs/cheval2025autonomous.jpg},
   abstract = {This paper investigates the use of Deep Reinforcement Learning (DRL) to address the scheduling problem for strip imaging tasks in the context of Super-Agile Earth-Observing Satellites (SAEOS). Unlike point-target imaging, strip imaging enables continuous data collection along extended ground paths, making it essential for monitoring large-scale, elongated features such as international borders, coastlines, and mountain ranges, as well as broad areas decomposed into adjacent strips. A dedicated attitude guidance and control system tailored for strip imaging is developed and integrated into the high-fidelity Basilisk simulation framework. The strip-imaging scheduling problem is modeled as a Partially Observable semi-Markov Decision Process (POsMDP), and a custom training environment is built using BSK-RL, a Python package based on Basilisk for constructing Gymnasium environments for spacecraft tasking problems. A DRL based policy is trained and evaluated to allow autonomous on board decision making.}
 }
 
