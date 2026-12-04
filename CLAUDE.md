@@ -140,12 +140,12 @@ tests/                 serve.js (GitHub-Pages-like static server), pages.js, sit
   that follows the satellite, without the bars, the reward counter and the legend, so that it differs
   from the card of the safety project next to it (2026-12-04; she first asked for her earlier
   single-strip clip, then for this zoom instead).
-- The safety project's card (`safe-strip-imaging/cover.mp4`) is `strip_resources.mp4` centred in a 4:3
-  frame of space, so the card is the same size as the others without cropping the strip bars, the
-  gauges or the legend (2026-12-04). The bands above and below hold a static starfield (blended with
-  "lighten", so the stars also show in the clip's own black sky), and the bottom 14 px of the clip fade
-  into it, where the Earth was cut. She found a plain black band on top weird, and blurred
-  extensions of the clip looked muddy.
+- The safety project's card (`safe-strip-imaging/cover.mp4`) is a close-up of `strip_resources.mp4`,
+  like the card of the strip project (2026-12-04): a 520×390 window that follows the satellite and its
+  battery/wheel gauge box (with its warning triangle), without the bars and the legend. The reward
+  counter is painted out with the pixels of her earlier render, which has none, so the window never
+  cuts through it. Earlier that day the card was the whole clip in a 4:3 frame of starfield (she found
+  a plain black band weird); she then asked for a zoom here too.
 - Videos: H.264, level ≤ 4.0, yuv420p, ≤ 30 fps, `+faststart` (`scripts/media.sh`). Give each `<video>`
   `width`/`height` and a poster: every `X.mp4` has `X.poster.jpg` (`scripts/media.sh poster X.mp4`; a
   test checks it). Use `data-autoplay … preload="none"` for clips; `site.js` plays them while visible.
