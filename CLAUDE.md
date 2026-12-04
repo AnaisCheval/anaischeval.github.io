@@ -138,9 +138,12 @@ tests/                 serve.js (GitHub-Pages-like static server), pages.js, sit
   recording. In these clips green means the imaging requirements are met, red that they are not.
   The homepage card of that project (`cover.mp4`) is her earlier clip of one strip being imaged, so
   that it differs from the card of the safety project below it (2026-12-04).
-- The safety project's card (`safe-strip-imaging/cover.mp4`) is `strip_resources.mp4` padded to 4:3 with
-  black above the frame (its top rows are black space; the Earth touches the bottom), so the card is
-  the same size as the others without cropping the strip bars, the gauges or the legend (2026-12-04).
+- The safety project's card (`safe-strip-imaging/cover.mp4`) is `strip_resources.mp4` centred in a 4:3
+  frame of space, so the card is the same size as the others without cropping the strip bars, the
+  gauges or the legend (2026-12-04). The bands above and below hold a static starfield (blended with
+  "lighten", so the stars also show in the clip's own black sky), and the bottom 14 px of the clip fade
+  into it, where the Earth was cut. She found a plain black band on top weird, and blurred
+  extensions of the clip looked muddy.
 - Videos: H.264, level ≤ 4.0, yuv420p, ≤ 30 fps, `+faststart` (`scripts/media.sh`). Give each `<video>`
   `width`/`height` and a poster: every `X.mp4` has `X.poster.jpg` (`scripts/media.sh poster X.mp4`; a
   test checks it). Use `data-autoplay … preload="none"` for clips; `site.js` plays them while visible.
