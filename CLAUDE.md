@@ -145,13 +145,16 @@ tests/                 serve.js (GitHub-Pages-like static server), pages.js, sit
   counter is painted out with the pixels of her earlier render, which has none, so the window never
   cuts through it. Earlier that day the card was the whole clip in a 4:3 frame of starfield (she found
   a plain black band weird); she then asked for a zoom here too.
-- The thesis card (`msc-thesis/cover.mp4`, 2026-12-04) is a rendered rotation of Eros on black with
-  stars: she asked to drop the white background of `eros_density.png` on the card and make it rotate.
-  It is the NEAR shape model with 7,790 facets (`eros007790.tab` from Basilisk's support data; seen
-  along the spin axis its outline matches her figure, whose "z" axis is that model's y), spinning about
-  its spin axis and seen 30° off the pole, with the jet colors read from her Figure 1 at the same
-  (x, y); the side walls, which her figure does not show, take the color above them. The figure on the
-  thesis page stays as it is (axes and colorbar).
+- The thesis card (`msc-thesis/cover.mp4`) is a render of Eros on black with stars (2026-12-04: she
+  asked to drop the white background of `eros_density.png` on the card). Eros stands still and a
+  spacecraft flies the target orbit of the thesis, a circle of radius 23 km in the plane of her
+  Figures 1 and 2, drawn dashed as in her Figure 2, starting near its "Departure" mark (2026-12-05;
+  the day before, the asteroid itself was spinning and she asked for this instead). The spacecraft is
+  an icon, far from to scale. The asteroid is the NEAR shape model with 7,790 facets (`eros007790.tab`
+  from Basilisk's support data; its outline matches her Figure 1, whose "z" axis is that model's y),
+  seen 45° off the axis of that figure, with the jet colors read from her Figure 1 at the same (x, y);
+  the side walls, which her figure does not show, take the color above them. The figure on the thesis
+  page stays as it is (axes and colorbar).
 - Cards 1 and 2 are on black with stars too (2026-12-05; she asked for no white background, after the
   asteroid card). `sweep-imaging/cover.mp4` is its earlier globe clip with the white around the globe
   replaced by a starfield. `tip-and-cue/cover.mp4` is the diagram of `handoff.mp4` (the window of the
