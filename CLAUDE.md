@@ -152,6 +152,12 @@ tests/                 serve.js (GitHub-Pages-like static server), pages.js, sit
   its spin axis and seen 30° off the pole, with the jet colors read from her Figure 1 at the same
   (x, y); the side walls, which her figure does not show, take the color above them. The figure on the
   thesis page stays as it is (axes and colorbar).
+- Cards 1 and 2 are on black with stars too (2026-12-05; she asked for no white background, after the
+  asteroid card). `sweep-imaging/cover.mp4` is its earlier globe clip with the white around the globe
+  replaced by a starfield. `tip-and-cue/cover.mp4` is the diagram of `handoff.mp4` (the window of the
+  earlier card, without title and legend) with its lightness flipped: white becomes black and the hues
+  stay (each pixel c becomes c + 1 − max − min, then gamma 0.8), with stars where the frame was plain
+  white. The clips on the project pages keep their white background.
 - Videos: H.264, level ≤ 4.0, yuv420p, ≤ 30 fps, `+faststart` (`scripts/media.sh`). Give each `<video>`
   `width`/`height` and a poster: every `X.mp4` has `X.poster.jpg` (`scripts/media.sh poster X.mp4`; a
   test checks it). Use `data-autoplay … preload="none"` for clips; `site.js` plays them while visible.
