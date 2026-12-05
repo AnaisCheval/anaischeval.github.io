@@ -140,11 +140,13 @@ tests/                 serve.js (GitHub-Pages-like static server), pages.js, sit
   night, so that it differs from the card of the safety project next to it (2026-12-04; she tried a
   close-up of the 3-strip clip in between, then asked for the single strip back).
 - The safety project's card (`safe-strip-imaging/cover.mp4`) is a close-up of `strip_resources.mp4`
-  (2026-12-04): a 520×390 window that follows the satellite and its
-  battery/wheel gauge box (with its warning triangle), without the bars and the legend. The reward
-  counter is painted out with the pixels of her earlier render, which has none, so the window never
-  cuts through it. Earlier that day the card was the whole clip in a 4:3 frame of starfield (she found
-  a plain black band weird); she then asked for a zoom here too.
+  (2026-12-04): a window that follows the satellite and its battery/wheel gauge box (with its warning
+  triangle), without the bars and the legend. Since 2026-12-05 the window is 660×495 (it was 520×390)
+  and also keeps in view the strip the satellite is slewing to or imaging: she asked to see the second
+  strip, which is far from the satellite, when it starts being imaged. The reward counter is painted
+  out with the pixels of her earlier render, which has none, so the window never cuts through it.
+  Before the close-up the card was the whole clip in a 4:3 frame of starfield (she found a plain black
+  band weird); she then asked for a zoom here too.
 - The thesis card (`msc-thesis/cover.mp4`) is a render of Eros on black with stars (2026-12-04: she
   asked to drop the white background of `eros_density.png` on the card). Eros stands still and a
   spacecraft flies the target orbit of the thesis, a circle of radius 23 km in the plane of her
